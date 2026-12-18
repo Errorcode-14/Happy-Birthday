@@ -1,0 +1,53 @@
+/* =====================================================================
+   css/christmas.css · the Christmas theme layer (loaded LAST).
+   Everything Christmas that is not a scene change lives here, so the
+   original stylesheets stay as they were. Scenes 5 and 7 keep their own
+   code; they only inherit the new room colours through the tokens.
+   ===================================================================== */
+:root{
+  /* the room is deep maroon instead of midnight blue */
+  --c-midnight:#220509;
+  --rgb-midnight:34,5,9;
+  --c-smoke:#D9B7B7;          /* warm rose-grey: >= 7:1 on the maroon */
+  --rgb-moon:214,150,160;     /* the window light is a soft rose-silver, not blue */
+  --c-pine:#173d2c;
+  --c-holly:#C8283A;
+  --c-gold:#E8B94F;
+  --tex-maroon:url("../assets/images/table-maroon.jpg");
+}
+@media (prefers-contrast:more){ :root{ --c-smoke:#F0DCDC; } }
+html,body{background:var(--c-midnight)}
+meta[name=theme-color]{color:#220509}
+
+/* the table-maroon paper is the room's wall */
+.room{background:var(--c-midnight)}
+.room__base{
+  background:
+    radial-gradient(90% 60% at 50% 118%, rgba(10,0,2,.75), transparent 70%),
+    linear-gradient(rgba(20,2,6,.38), rgba(20,2,6,.62)),
+    var(--tex-maroon) center / cover no-repeat,
+    linear-gradient(#3a0a12, var(--c-midnight) 60%, #14030a);
+}
+
+/* string lights: Christmas colours (they still follow --l-festoon) */
+.festoon .wire{stroke:#4a2a2a}
+.festoon .cap{fill:#3a2424}
+.festoon .glass{fill:#2a0d12}
+.festoon .bulb:nth-of-type(4n+1) .lit ellipse:not(.glow){fill:#FF6B6B}
+.festoon .bulb:nth-of-type(4n+2) .lit ellipse:not(.glow){fill:#FFE3AE}
+.festoon .bulb:nth-of-type(4n+3) .lit ellipse:not(.glow){fill:#7BE0A0}
+.festoon .bulb:nth-of-type(4n) .lit ellipse:not(.glow){fill:#FFC857}
+
+/* a little snow, only where it fits (scenes 5 and 7 stay exactly as designed) */
+.snow{position:fixed;inset:0;z-index:var(--z-festoon);pointer-events:none;overflow:hidden;transition:opacity var(--t-slow) var(--ease-out)}
+.snow i{position:absolute;top:-8px;border-radius:50%;background:#fff;opacity:0;
+  animation:snow-fall var(--dur,14s) linear var(--delay,0s) infinite}
+@keyframes snow-fall{
+  0%{transform:translate3d(0,-10px,0);opacity:0}
+  8%{opacity:var(--o,.6)}
+  92%{opacity:var(--o,.6)}
+  100%{transform:translate3d(var(--dx,20px),105vh,0);opacity:0}
+}
+body[data-scene="peak"] .snow,body[data-scene="curtain"] .snow{opacity:0}
+@media (prefers-reduced-motion:reduce){ .snow{display:none} }
+html.is-hidden .snow i{animation-play-state:paused}

@@ -1,0 +1,48 @@
+/* css/scenes/tree.css · the Christmas tree in scene 1 (`dark`). Prefix tree-.
+   Unlit: a dim silhouette in the rose moonlight. Lit: the garland, baubles and star glow.
+   Positioned in the free space of each layout (never under the script, the cord or the dock). */
+.scene--dark .tree{position:absolute;pointer-events:none;
+  left:0%;width:52%;aspect-ratio:3 / 4;
+  bottom:calc(var(--dock-h) - 28px + env(safe-area-inset-bottom));max-height:46dvh;max-width:calc(46dvh * .75)}
+.tree svg{position:relative;display:block;width:100%;height:100%;overflow:visible}
+.tree__halo,.tree__floor{position:absolute;pointer-events:none;opacity:0;transition:opacity var(--t-light) var(--ease-inout)}
+.tree__halo{left:-30%;right:-30%;top:-8%;bottom:-6%;
+  background:radial-gradient(closest-side at 50% 46%, rgba(255,186,96,.34), rgba(255,150,70,.12) 55%, transparent 100%)}
+.tree__floor{left:-34%;right:-34%;bottom:-9%;height:22%;
+  background:radial-gradient(closest-side, rgba(255,190,110,.38), rgba(255,160,80,.1) 60%, transparent)}
+.tree.is-lit .tree__halo,.tree.is-lit .tree__floor{opacity:1}
+
+/* unlit -> lit: the bright boughs, baubles and garland fade in over the dim ones */
+.tree .tr-lit{opacity:0;transition:opacity var(--t-light) var(--ease-inout)}
+.tree.is-lit .tr-lit{opacity:1}
+.tree .gifts{opacity:.55;transition:opacity var(--t-light) var(--ease-inout)}
+.tree.is-lit .gifts{opacity:1}
+.tree .od{opacity:.55;transition:opacity var(--t-light) var(--ease-inout)}
+.tree.is-lit .od{opacity:0}
+.tree .ol,.tree .wire-lit,.tree .star-on,.tree .star-halo{opacity:0;transition:opacity var(--t-light) var(--ease-inout)}
+.tree.is-lit .ol,.tree.is-lit .wire-lit{opacity:1}
+.tree .bo{transition:opacity var(--t-base)}
+.tree .bl{opacity:0}
+.tree.is-lit .bl{opacity:1}
+.tree.is-lit .star-on,.tree.is-lit .star-halo{opacity:1;transition-delay:calc(1500ms * var(--t-scale))}
+.tree .star-ring{opacity:0;transform-box:fill-box;transform-origin:center}
+
+/* the ignition: every bulb flickers on, from the bottom of the garland to the top */
+.tree.is-igniting .bl{animation:tree-flick calc(520ms * var(--t-scale)) steps(4,end) calc(var(--d,0) * 1100ms * var(--t-scale)) both}
+.tree.is-igniting .bl{opacity:0}
+@keyframes tree-flick{0%{opacity:0}25%{opacity:1}45%{opacity:.15}70%{opacity:1}85%{opacity:.55}100%{opacity:1}}
+.tree.is-igniting .star-ring{animation:tree-ring calc(900ms * var(--t-scale)) var(--ease-out) calc(1500ms * var(--t-scale)) both}
+@keyframes tree-ring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(3.2)}}
+/* afterwards a few bulbs twinkle, slowly */
+.tree.is-lit:not(.is-igniting) .bl.tw{animation:tree-twinkle 2.8s ease-in-out var(--tw,0s) infinite}
+@keyframes tree-twinkle{0%,100%{opacity:1}50%{opacity:.55}}
+
+@media (min-width:760px){
+  .scene--dark .tree{left:auto;right:1.5%;bottom:4dvh;width:min(27vw, 430px);max-height:70dvh;max-width:calc(70dvh * .75)}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .scene--dark .tree{left:52%;right:auto;bottom:5dvh;width:24vw;max-height:76dvh;max-width:calc(76dvh * .75)}
+}
+@media (prefers-reduced-motion:reduce){
+  .tree.is-igniting .bl,.tree.is-igniting .star-ring,.tree.is-lit:not(.is-igniting) .bl.tw{animation:none}
+}

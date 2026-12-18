@@ -1,0 +1,65 @@
+/* css/scenes/record.css · scene 2 `record`, the record (SPEC 2.2 · WP1 gate-and-record) · prefix record-
+   Christmas edit: the player and its table are a picture (assets/images/turntable-base.webp). Three
+   layers move on top of it: the record face (a squashed disc, turning at 33 1/3 rpm), the power light
+   (the gold knob glows) and the tonearm (a cut-out hinged at its elbow, swinging in for the needle
+   drop). All three are compositor-only transforms. The rig keeps the picture's 1249 : 968 shape. */
+.scene--record{
+  --record-ar:.775;                                   /* picture height / width */
+  --record-vw:94vw;
+  --record-max:640px;
+  --rig-top:calc(var(--chrome-h) + env(safe-area-inset-top) + 64px);            /* clear of the string lights */
+  --rig-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom) + var(--sp-3));  /* clear of the line and the button */
+  --rig-w:min(var(--record-vw), var(--record-max), calc((100vh - var(--rig-top) - var(--rig-bottom)) / var(--record-ar)));
+}
+@supports (height:100dvh){
+  .scene--record{--rig-w:min(var(--record-vw), var(--record-max), calc((100dvh - var(--rig-top) - var(--rig-bottom)) / var(--record-ar)))}
+}
+/* the rig sits centred in the free band between the string lights and the dock */
+.scene--record .record-rig{position:absolute;left:0;right:0;margin:0 auto;
+  width:var(--rig-w);height:calc(var(--rig-w) * var(--record-ar));
+  top:calc(var(--rig-top) + (100vh - var(--rig-top) - var(--rig-bottom) - var(--rig-w) * var(--record-ar)) / 2)}
+@supports (height:100dvh){
+  .scene--record .record-rig{top:calc(var(--rig-top) + (100dvh - var(--rig-top) - var(--rig-bottom) - var(--rig-w) * var(--record-ar)) / 2)}
+}
+.scene--record .record-rig img,.scene--record .record-rig svg{display:block;max-width:none;-webkit-user-drag:none;user-select:none;pointer-events:none}
+.scene--record .record-base{position:absolute;left:0;top:0;width:100%;height:100%}
+.scene--record .record-rig svg{width:100%;height:100%;overflow:visible}
+
+/* the record face: a circle squashed to the picture's ellipse (--record-k), its centre on the picture's
+   record. The disc turns inside the squash; the glints stay put */
+.scene--record .record-spin{position:absolute;height:0;transform:translate(-50%,-50%) scaleY(.4686)}
+.scene--record .record-disc,.scene--record .record-sheen{position:absolute;left:0;top:0;width:100%;height:100%}
+.scene--record .record-sheen{rotate:-28deg}
+
+/* the power light: the gold knob glows once the record is down */
+.scene--record .record-pilot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side, rgba(255,226,176,.95), rgba(255,178,91,.55) 45%, rgba(255,178,91,0));
+  opacity:0;transition:opacity var(--t-slow) var(--ease-out)}
+.scene--record .record-rig.is-spinning .record-pilot{opacity:1}
+
+/* the needle drop: the arm swings in over 600 ms (it rests swung away, off the record); the platter
+   spins up over 800 ms (an ease-in whose end speed is exactly 33 1/3 rpm: 40° at 4x the mean), then turns
+   once every 1.8 s. The spin-up runs on `rotate` and the steady turn on `transform`: two animations of one
+   property on one element drop off the compositor in Chrome */
+.scene--record .record-arm{position:absolute;height:auto;transform:rotate(var(--record-rest,-35deg));
+  transition:transform calc(600ms * var(--t-scale)) var(--ease-inout)}
+.scene--record .record-rig.is-down .record-arm{transform:rotate(0deg)}
+.scene--record .record-rig.is-spinning .record-disc{
+  animation:record-spinup calc(800ms * var(--t-scale)) var(--ease-in) both,
+    record-spin calc(1800ms * var(--t-scale)) linear calc(800ms * var(--t-scale)) infinite}
+@keyframes record-spinup{from{rotate:0deg}to{rotate:40deg}}
+@keyframes record-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+@media (min-width:760px){
+  .scene--record{--record-vw:64vw;--record-max:660px}
+}
+/* landscape phones: the shot takes the left 60 %, the dock is the right-hand column */
+@media (orientation:landscape) and (max-height:500px){
+  .scene--record .record-rig{left:auto;right:40%;margin:0;top:calc(50% + var(--chrome-h) / 2 + var(--sp-4));transform:translateY(-50%);
+    width:min(54vw, calc((100vh - var(--chrome-h) - var(--sp-7) - var(--sp-5)) / var(--record-ar)));
+    height:calc(min(54vw, (100vh - var(--chrome-h) - var(--sp-7) - var(--sp-5)) / var(--record-ar)) * var(--record-ar))}
+}
+@media (prefers-reduced-motion:reduce){
+  .scene--record .record-rig.is-spinning .record-disc{animation:none}
+  .scene--record .record-arm{transition:none}
+}

@@ -1,0 +1,87 @@
+/* =====================================================================
+   css/scenes/card.css · scene 6 `card`: ONE long cue card (Christmas edit)
+   and the content of the read-it-all letter overlay (scene 7 still opens it).
+   Prefixes: card-, letter-. The card is a single tall sheet of the same card
+   stock; it scrolls inside the frame between the chrome and the dock.
+   ===================================================================== */
+.scene--card .card-long{position:absolute;left:0;right:0;
+  top:calc(var(--chrome-h) + env(safe-area-inset-top) + var(--sp-2));
+  bottom:calc(var(--dock-h) + env(safe-area-inset-bottom));
+  display:flex;justify-content:center;pointer-events:none}
+.scene--card .card-long .cue-card{pointer-events:auto;cursor:default;touch-action:pan-y;
+  width:min(88vw, 540px);height:100%;max-height:none;min-height:0;transform:none;
+  display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;
+  padding:clamp(28px,7vw,48px) clamp(22px,6vw,44px) clamp(40px,10vw,64px);
+  font:700 var(--step-2)/var(--lh-snug) var(--font-hand);font-variation-settings:var(--hand-axes);
+  scrollbar-width:thin;scrollbar-color:rgba(var(--rgb-midnight),.35) transparent;
+  /* a gold ribbon edge: this is a Christmas card */
+  box-shadow:var(--sh-card), inset 0 0 0 1px rgba(200,40,58,.28), inset 0 0 0 5px rgba(255,241,214,.9), inset 0 0 0 6px rgba(200,40,58,.4)}
+.scene--card .card-long .cue-card:focus-visible{outline:var(--focus-ring-ink);outline-offset:-12px}
+.scene--card .card-stanza{display:flex;flex-direction:column;gap:.18em;text-align:center}
+.scene--card .card-stanza + .card-stanza{margin-top:1.5em}
+.scene--card .card-stanza p{margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.scene--card .card-stanza--first{font-size:var(--step-3)}
+.scene--card .card-stanza--last{font-size:var(--step-3);color:#8d1c2b}
+.scene--card .card-orn{display:block;margin:1.4em auto 0;width:2.4em;height:auto;color:#9c2230;opacity:.85}
+/* a soft scroll cue at the bottom of the frame until the end is reached */
+.scene--card .card-long::after{content:"";position:absolute;left:50%;bottom:0;width:min(88vw, 540px);height:72px;transform:translateX(-50%);
+  border-radius:0 0 var(--r-card) var(--r-card);pointer-events:none;opacity:1;transition:opacity var(--t-slow) var(--ease-out);
+  background:linear-gradient(rgba(var(--rgb-wick),0), rgba(240,221,186,.96))}
+.scene--card .card-long.is-end::after{opacity:0}
+
+/* ---------- the dock: just the one tape, once the card has been read to its end ---------- */
+.scene-ui--card .dock{gap:var(--sp-2)}
+
+/* ---------- landscape phones: the dock is a right-hand column, the card takes the left ---------- */
+@media (orientation:landscape) and (max-height:500px){
+  .scene--card .card-long{right:var(--card-dock-w, min(40%, 340px));bottom:calc(var(--sp-3) + env(safe-area-inset-bottom))}
+  .scene--card .card-long .cue-card{width:min(54vw, 440px)}
+  .scene--card .card-long::after{width:min(54vw, 440px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .scene--card .card-long .cue-card{scroll-behavior:auto}
+}
+
+/* =====================================================================
+   The letter overlay content (the .overlay frame itself is ui.js + base.css)
+   ===================================================================== */
+.overlay .letter-page{--letter-w:min(86vw, 560px);
+  --letter-pad:clamp(24px, 7vw, 56px) clamp(22px, 6.5vw, 56px);
+  --letter-gap:1.1em;                      /* between stanzas */
+  --letter-top:calc(var(--chrome-h) + env(safe-area-inset-top));   /* the overlay's own top padding (base.css) */
+  --letter-edge:calc((100% - var(--letter-w)) / 2 + var(--gutter));  /* the sheet's side edge, seen from the overlay */
+  --letter-paper:linear-gradient(90deg, rgba(var(--rgb-midnight), .04), rgba(var(--rgb-midnight), 0) 8%, rgba(var(--rgb-midnight), 0) 92%, rgba(var(--rgb-midnight), .04)),
+    radial-gradient(130% 480px at 50% 0, var(--c-wick), rgba(var(--rgb-wick), 0)),
+    linear-gradient(rgba(var(--rgb-tungsten), .07), rgba(var(--rgb-tungsten), .13)), var(--c-wick);
+  display:flex;flex-direction:column;align-items:center;gap:var(--sp-6)}
+/* an opaque room behind the sheet: the frame's 97 % Midnight would let the tapes of the dock
+   behind it ghost through under "Save it as a picture" (it fades in with the frame) */
+.overlay .letter-page::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--c-midnight);pointer-events:none}
+
+/* the sticky row, in the chrome's place: the heading over the sheet's left edge, Close over its right.
+   Sticky insets are measured inside the overlay's padding, hence the negative top. */
+.overlay .letter-head{position:sticky;z-index:1;top:calc(-1 * var(--letter-top));align-self:stretch;
+  display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);min-height:var(--letter-top);
+  margin:calc(-1 * var(--letter-top)) calc(-1 * (var(--gutter) + env(safe-area-inset-right))) calc(-1 * var(--sp-2)) calc(-1 * (var(--gutter) + env(safe-area-inset-left)));
+  padding:env(safe-area-inset-top) max(calc(var(--gutter) + env(safe-area-inset-right)), var(--letter-edge)) 0 max(calc(var(--gutter) + env(safe-area-inset-left)), var(--letter-edge));
+  background:var(--c-midnight)}
+.overlay .letter-head .label{min-width:0;overflow-wrap:anywhere}
+.overlay .letter-head .ghost{flex:none;margin-right:calc(-1 * var(--sp-3))}
+
+/* one long sheet of the same card stock, in his hand */
+.overlay .letter-sheet{width:var(--letter-w);padding:var(--letter-pad);border-radius:var(--r-card);background:var(--letter-paper);box-shadow:var(--sh-card);
+  color:var(--c-ink);font:700 var(--step-2)/var(--lh-snug) var(--font-hand);font-variation-settings:var(--hand-axes);text-align:start;overflow-wrap:anywhere}
+/* one of his lines that wraps hangs, so his own line breaks stay readable (the PNG does the same) */
+.overlay .letter-stanza p{text-wrap:pretty;padding-inline-start:.8em;text-indent:-.8em}
+.overlay .letter-stanza + .letter-stanza{margin-top:var(--letter-gap)}
+.overlay .letter-stanza--last{font-size:var(--step-3)}
+.overlay .letter-signoff{margin-top:var(--letter-gap)}
+.overlay .letter-stamp{margin-top:var(--sp-5);font:italic 400 var(--step--1)/var(--lh-body) var(--font-script);font-variation-settings:normal}
+
+/* after a save on iOS and in in-app browsers: the PNG, to press and hold */
+.overlay .letter-image{width:var(--letter-w);height:auto;border-radius:var(--r-card);box-shadow:var(--sh-card);-webkit-touch-callout:default}
+
+.overlay .letter-foot{display:flex;flex-direction:column;align-items:center;gap:var(--sp-3);max-width:var(--measure);text-align:center}
+.overlay .letter-foot .note{text-wrap:balance}
+
+@media (forced-colors:active){ .overlay .letter-sheet{forced-color-adjust:none} }
