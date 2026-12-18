@@ -75,37 +75,51 @@ window.BDAY_CONFIG = {
   // Every word is shown exactly as you type it.
   message: `
 Today is...
-your birthday
-and it's almost Christmas
 
-so the whole room
-is dressed in lights
-just for you
+your birthday! 🎂
+And Christmas is almost here too,
+so yes, a double celebration!!.
 
-another year has gone
-in a blink of the eyes
-but look how far you've come
+Good Good Good!
 
-thank you for the friendship
-thank you for every laugh
-thank you for being you
+I wanted to take a little moment to say a few words for you.
 
-I wish you all the best
-May your life be at ease
-May all your wishes come true
+You know, working with you has always felt like having an umbrella over us.
+There's always a sense of comfort in knowing
+that someone has our backs.
 
-keep your spirit up
-enjoy every single moment
-and fill it with your most beautiful smile
+I feel lucky to have started my journey with you.
 
-may this year be warm
-may it be kind
-and may it be full of light
+Thank you for giving me this opportunity,
+for believing in me,
+and for trusting us even while we're still figuring things out.
 
-lastly...
-I'd like to wish you one more time
+Thank you for standing by us when things get messy,
+for thoughtfully planning our projects,
+and for giving us the room to learn, make mistakes, and grow.
+
+Not everyone gets to begin their professional journey
+with someone who leads with patience,
+makes space for others,
+and encourages them to become better every day.
+
+I'm truly grateful to have had that chance with you.
+
+So, keep that wonderful spirit alive.
+Keep smiling,
+enjoy every little moment,
+and let that beautiful smile find its way into every day.
+
+May this year be warm.
+May it be kind.
+May it bring you peace on difficult days,
+happiness in unexpected moments,
+and people who stand by you just as you have stood by us.
+
+Lastly...
+Wishing you once again,
 a very happy birthday
-and a merry Christmas ❤️
+and a very merry Christmas! ❤️
 `,
 
   /* ---------- 8. Analytics (optional) -------------------------------------- */
@@ -127,7 +141,7 @@ and a merry Christmas ❤️
       playMusic: "Play music"
     },
     countdown: {                                          // only if birthdayDate is in the future
-      slug: "INT. A DARK ROOM — NOT YET",
+      slug: "A DARK ROOM — NOT YET",
       lead: "Not yet, {nickname}.",
       line: "This room opens at midnight on your birthday.",
       oneDay: "{n} DAY",                                  // shown before the clock: 1 DAY 03:14:09
@@ -136,7 +150,7 @@ and a merry Christmas ❤️
       timerLabel: "Time left until midnight"              // read aloud by screen readers
     },
     dark: {                                               // scene 1: the dark room
-      slug: "INT. A DARK ROOM — {time}",
+      slug: "A DARK ROOM — {time}",
       leadOfficial: "It’s officially your birthday, {name}.",   // first hour of the day
       leadToday: "It’s your birthday, {name}.",                 // later on the birthday
       leadDefault: "Happy birthday, {name}.",                   // any other time
